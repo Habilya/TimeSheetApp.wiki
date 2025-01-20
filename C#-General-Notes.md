@@ -1,0 +1,61 @@
+## Types
+Value types (int, bool, string)
+Reference types (objects mostely)
+
+value types can be passed as reference using keyword 'ref'
+
+structs are considered value types (a copy is passed all the time)
+useful in games geometry shapes
+
+For Classes : public parameterless constructor will go away once one parametered constructor is defined.
+Not for structs
+
+
+value types stored in the stack
+objects (reference types) stored in the heap (garbage collected)
+
+## Record type
+c# 9 Record type - looks like a class (it is a reference type)
+good for DTO - data transfer objects
+
+```csharp
+// short hand syntax
+public record MyRecord(
+  int NumericValue, 
+  string StringValue);
+
+//automatically gives a record with 2 publically accessible properties
+// properties are immutables INIT only not settable outside of creation(constructor)
+//record equality can be compared using == or .Equal out of the box
+
+// construct record from another record with minimal changes
+MyRecord recordC = recordA with { NumericValue = 456 };
+
+
+// deconstruction of records (look at shorthand syntax constructor up top)
+var (numericValue, stringValue) = recordA;
+// they will already be of types as in constructor
+
+// You can also mix in and add mutable properties
+
+public record MyRecord(
+  int NumericValue, 
+  string StringValue)
+{
+  public string ExtraProperty { get; set; }
+}
+```
+
+## Generics
+```csharp
+// You can specify some conditions to methods using generics usinc keyword where
+double CalculateWeight<T>(IEnumerable<T> animals)
+    where T : IAnimal
+{
+    var total = animals.Sum(a => a.Weight);
+    return total;
+}
+
+```
+
+
