@@ -58,4 +58,24 @@ double CalculateWeight<T>(IEnumerable<T> animals)
 
 ```
 
+## Tuples
+```csharp
+// Note the named tupple Min, Max
+(int Min, int Max) GetMinAndMax(int[] numbers)
+{
+...
+return (min, max);
+}
+
+var minAndMaxNamedTuple = GetMinAndMax(numbers);
+Console.WriteLine($"Min: {minAndMaxNamedTuple.Min}, Max: {minAndMaxNamedTuple.Max}");
+```
+
+```csharp
+// you can use deconstruction too with tuples
+(int firstThing, string secondThing) = (1, "this is a string");
+
+var (firstThing, secondThing) = (1, "this is a string");
+```
+
 
