@@ -144,3 +144,10 @@ void DoSomethingAfterUserPressEnter(Action callback)
 DoSomethingAfterUserPressEnter(SomeMethod);
 ```
 
+Declare a custom delegate
+
+```csharp
+delegate int CalculateDelegate(
+    int firstNumber, 
+    int secondNumber);
+```
