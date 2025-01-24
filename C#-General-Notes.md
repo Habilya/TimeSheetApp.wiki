@@ -104,6 +104,43 @@ action();
 action.Invoke();
 ```
 
+Func - delegate type with a return type
+```csharp
+// The very last type parameter is a return type. In this instance, it is returning a string for both
+Func<int, int, string> addFunction = AddFunction;
+Func<int, int, string> substractFunction = SubstractFunction;
+
+string AddFunction(int a, int b)
+{
+    return $"{a + b}";
+}
+
+string SubstractFunction(int a, int b)
+{
+    return $"{a - b}";
+}
+```
+
+
 ## Callbacks
 
 Callback - ability to run a code at some point later.
+
+```csharp
+void SomeMethod()
+{
+    Comsole.WriteLine("Hello World");
+}
+
+void DoSomethingAfterUserPressEnter(Action callback)
+{
+    Console.WriteLine("Press enter for a surprise!");
+    Console.ReadLine();
+    callback(); // note the () here because the call of this method is actually here
+}
+
+// Note there is no () in the passed method, as we don't want to run it BEFORE entering the DoSomethingAfterUserPressEnter method
+// we are just passing the method ass signature to be invoked at some point in DoSomethingAfterUserPressEnter method
+DoSomethingAfterUserPressEnter(SomeMethod);
+```
+
