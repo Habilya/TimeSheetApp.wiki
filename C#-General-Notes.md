@@ -86,4 +86,24 @@ var (firstThing, secondThing) = (1, "this is a string");
 
 ```
 
+## Delegates
+Delegate - take a method and put it into a parameter (variable)
 
+Action - void method (variable of type Action)
+```csharp
+Action action = SomeMethod;
+
+void SomeMethod()
+{
+    Comsole.WriteLine("Hello World");
+}
+
+// to invoke the delegate method
+action();
+// or
+action.Invoke();
+```
+
+## Callbacks
+
+Callback - ability to run a code at some point later.
